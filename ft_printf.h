@@ -24,4 +24,5 @@ int	ft_putnbr_base(unsigned long n, char *base);
 int	ft_putptr(void *ptr);
 int	ft_converter(char s);
 int	ft_conversion(char c, va_list ap);
+int	ft_printf(const char *format, ...);
 #endif

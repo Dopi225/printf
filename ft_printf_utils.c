@@ -12,52 +12,63 @@
 
 #include "ft_printf.h"
 
-int	checkbase(char *base)
+int	ft_putchar(int c)
+{
+	return (write(1, &c, 1));
+}
+
+int	ft_putstr(char *s)
 {
 	int	i;
-	int	j;
-	if (ft_strlen(base) < 2)
-		return (0);
+
 	i = 0;
-	while (base[i])
-	{
-		if (base[i] == '-' || base[i] == '+' || (base[i] <= 9 && base[i] >= 13)
-				|| base[i] = 32)
-			return (0);
-		j = i + 1;
-		while (base[j])
-		{
-			if (base[i] == base[j])
-				return (0);
-			j++;
-		}
+	if (!s)
+		return (write(1, "(null)", 6));
+	while (s[i])
 		i++;
+	return (write(1, s, i));
+}
+
+int	ft_putnbr(int n)
+{
+	long	c;
+	int		count;
+
+	c = n;
+	count = 0;
+	if (c < 0)
+	{
+		count += ft_putchar('-');
+		c = -c;
 	}
-	return (1);
+	if (c > 9)
+		count += ft_putnbr(c / 10);
+	count += ft_putchar((c % 10) + '0');
+	return (count);
 }
 
 int	ft_putnbr_base(unsigned long n, char *base)
 {
-	int	i;
-	int	len;
-	unsigned long int nb;
+	unsigned long	len;
+	int nb;
 
-	if (!checkbase(base))
-		return (0);
-	len = ft_strlen(base);
-	nb = nbr;
-	if (nb < 0)
-	{
-		nb = -nb;
-		write(1, "-", 1);
-	}
-	if (nb >= len)
-		ft_putnbr_base(nb / len, base);
-	ft_putchar(base[nb % len]);
-	return (1);
+	len = 0;
+	while (base[len])
+		len++;
+	nb = 0;
+	if (n >= len)
+		nb += ft_putnbr_base(n / len, base);
+	nb += ft_putchar(base[n % len]);
+	return (nb);
 }
 
 int	ft_putptr(void *ptr)
 {
+	int	count;
 
+	if (!ptr)
+		return (write(1, "(nil)", 5));
+	count = write(1, "0x", 2);
+	count += ft_putnbr_base((unsigned long)ptr, HEX_LOW);
+	return (count);
 }
