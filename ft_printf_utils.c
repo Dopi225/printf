@@ -14,7 +14,10 @@
 
 int	ft_putchar(int c)
 {
-	return (write(1, &c, 1));
+	unsigned char	ch;
+
+	ch = (unsigned char)c;
+	return (write(1, &ch, 1));
 }
 
 int	ft_putstr(char *s)
@@ -50,7 +53,7 @@ int	ft_putnbr(int n)
 int	ft_putnbr_base(unsigned long n, char *base)
 {
 	unsigned long	len;
-	int nb;
+	int				nb;
 
 	len = 0;
 	while (base[len])

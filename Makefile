@@ -3,7 +3,6 @@ CFLAGS = -Wall -Wextra -Werror -g
 NAME = libftprintf.a
 
 SOURCES = \
-main.c\
 ft_printf_utils.c\
 ft_printf.c\
 

@@ -28,24 +28,42 @@ int	ft_converter(char s)
 	return (0);
 }
 
-int	ft_conversion(char c, va_list ap)
+int	ft_conversion(char c, va_list *ap)
 {
 	if (c == 'd' || c == 'i')
-		return (ft_putnbr(va_arg(ap, int)));
+		return (ft_putnbr(va_arg(*ap, int)));
 	else if (c == 'u')
-		return (ft_putnbr_base(va_arg(ap, unsigned int), DIGIT));
+		return (ft_putnbr_base(va_arg(*ap, unsigned int), DIGIT));
 	else if (c == 'x')
-			return (ft_putnbr_base(va_arg(ap, unsigned int), HEX_LOW));
+		return (ft_putnbr_base(va_arg(*ap, unsigned int), HEX_LOW));
 	else if (c == 'X')
-		return (ft_putnbr_base(va_arg(ap, unsigned int), HEX_UP));
+		return (ft_putnbr_base(va_arg(*ap, unsigned int), HEX_UP));
 	else if (c == 'c')
-		return (ft_putchar(va_arg(ap, int)));
+		return (ft_putchar(va_arg(*ap, int)));
 	else if (c == 's')
-		return (ft_putstr(va_arg(ap, char *)));
+		return (ft_putstr(va_arg(*ap, char *)));
 	else if (c == 'p')
-		return (ft_putptr(va_arg(ap, void *)));
+		return (ft_putptr(va_arg(*ap, void *)));
 	else if (c == '%')
 		return (write(1, "%", 1));
+	return (0);
+}
+
+int	ft_invalid_end(const char *f)
+{
+	int	i;
+
+	i = 0;
+	while (f[i])
+	{
+		if (f[i] == '%')
+		{
+			if (!f[i + 1])
+				return (1);
+			i++;
+		}
+		i++;
+	}
 	return (0);
 }
 
@@ -55,6 +73,8 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	int		i;
 
+	if (ft_invalid_end(format))
+		return (-1);
 	va_start(ap, format);
 	count = 0;
 	i = 0;
@@ -62,7 +82,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%' && ft_converter(format[i + 1]))
 		{
-			count += ft_conversion(format[i + 1], ap);
+			count += ft_conversion(format[i + 1], &ap);
 			i++;
 		}
 		else
