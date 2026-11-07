@@ -138,8 +138,7 @@ Every printing function returns the number of characters it wrote. `ft_printf` s
 
 - francinette and printfTester (Tripouille).
 - A small `main` comparing the output and the return value with the real `printf`.
-- Compilation with `-fsanitize=address,undefined`.
 
 ## Use of AI
 
-AI was used as a learning and review tool: to understand variadic functions (`va_start`, `va_arg`, `va_copy`, `va_end`, type promotion of `char` to `int`), to review my code and find bugs (return values, Norm issues, `write` errors), to generate a test `main` comparing `ft_printf` with the real `printf`, and to help write this README. I reviewed, tested and can explain every function of the project.
+AI was used as a to understand variadic functions (`va_start`, `va_arg`, `va_copy`, `va_end`, type promotion of `char` to `int`) and to help write this README.
