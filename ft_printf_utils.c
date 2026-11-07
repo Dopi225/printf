@@ -23,64 +23,62 @@ int	ft_putchar(int c)
 int	ft_putstr(char *s)
 {
 	int	i;
+	int	ret;
 
 	i = 0;
 	if (!s)
-		return (write(1, "(null)", 6));
+	{
+		ret = write(1, "(null)", 6);
+		return (ret);
+	}
 	while (s[i])
 		i++;
-	return (write(1, s, i));
+	ret = write(1, s, i);
+	return (ret);
+}
+
+int	ft_putnbr(int n)
+{
+	long	c;
+	int		count;
+	int		ret;
+
+	c = n;
+	count = 0;
+	if (c < 0)
+	{
+		count += ft_putchar('-');
+		c = -c;
+	}
+	if (c > 9)
+		count += ft_putnbr(c / 10);
+	ret = ft_putchar((c % 10) + '0');
+	return (ret + count);
 }
 
 int	ft_putnbr_base(unsigned long n, char *base)
 {
 	unsigned long	len;
 	int				nb;
-	int				c;
+	static int				ret;
 
 	len = 0;
 	while (base[len])
 		len++;
 	nb = 0;
 	if (n >= len)
-	{
 		nb += ft_putnbr_base(n / len, base);
-		if (nb < 0)
-			return (-1);
-	}
-	c = ft_putchar(base[n % len]);
-	return (nb + c);
-}
-
-int	ft_putnbr(int n)
-{
-	int	c;
-	int	count;
-
-	count = 0;
-	if (n >= 0)
-		return (ft_putnbr_base(n, DIGIT));
-	count = ft_putchar('-');
-	if (count < 0)
-		return (-1);
-	c = ft_putnbr_base(-(long)n, DIGIT);
-	if (c < 0)
-		return (-1);
-	return (count + c);
+	ret = ft_putchar(base[n % len]);
+	return (ret + nb);
 }
 
 int	ft_putptr(void *ptr)
 {
 	int	count;
-	int	c;
 
 	if (!ptr)
 		return (write(1, "(nil)", 5));
 	count = write(1, "0x", 2);
-	if (count < 0)
-		return (-1);
-	c = ft_putnbr_base((unsigned long)ptr, HEX_LOW);
-	if (c < 0)
-		return (-1);
-	return (count + c);
+	count += ft_putnbr_base((unsigned long)ptr, HEX_LOW);
+	return (count);
 }

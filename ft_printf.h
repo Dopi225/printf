@@ -9,7 +9,6 @@
 /*   Updated: 2026/11/05 15:44:51 by boadopo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 # define HEX_LOW "0123456789abcdef"
@@ -25,6 +24,5 @@ int	ft_putnbr_base(unsigned long n, char *base);
 int	ft_putptr(void *ptr);
 int	ft_converter(char s);
 int	ft_conversion(char c, va_list *ap);
-int	ft_invalid_end(const char *f);
 int	ft_printf(const char *format, ...);
 #endif

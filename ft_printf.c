@@ -72,7 +72,6 @@ int	ft_printf(const char *format, ...)
 	va_list	ap;
 	int		count;
 	int		i;
-	int		c;
 
 	if (ft_invalid_end(format))
 		return (-1);
@@ -82,17 +81,15 @@ int	ft_printf(const char *format, ...)
 	while (format[i])
 	{
 		if (format[i] == '%' && ft_converter(format[i + 1]))
-			c = ft_conversion(format[i + 1], &ap);
-		else
-			c = write(1, &format[i], 1);
-		if (c < 0)
 		{
-			va_end(ap);
-			return (-1);
+			count += ft_conversion(format[i + 1], &ap);
+			i++;
 		}
-		count += c;
+		else
+			count += write(1, &format[i], 1);
 		i++;
 	}
 	va_end(ap);
 	return (count);
 }
+
