@@ -6,7 +6,7 @@
 /*   By: boadopo <boadopo@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:48:07 by boadopo           #+#    #+#             */
-/*   Updated: 2026/11/07 14:50:08 by boadopo          ###   ########.fr       */
+/*   Updated: 2026/11/07 19:11:30 by boadopo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	int		i;
 
-	if (ft_invalid_end(format))
+	if (!format || ft_invalid_end(format))
 		return (-1);
 	va_start(ap, format);
 	count = 0;
