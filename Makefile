@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror -g -fPIC
 NAME = libftprintf.a
 
 SOURCES = \
@@ -12,8 +12,6 @@ ft_printf.c\
 OBJECTS = $(SOURCES:.c=.o)
 
 all: $(NAME)
-
-bonus: all
 
 $(NAME): $(OBJECTS)
 	ar rcs $(NAME) $(OBJECTS)
@@ -29,4 +27,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re bonus
+.PHONY: all clean fclean re
