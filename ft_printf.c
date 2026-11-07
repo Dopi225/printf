@@ -6,7 +6,7 @@
 /*   By: boadopo <boadopo@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:48:07 by boadopo           #+#    #+#             */
-/*   Updated: 2026/11/05 15:48:07 by boadopo          ###   ########.fr       */
+/*   Updated: 2026/11/07 14:50:08 by boadopo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,4 +92,3 @@ int	ft_printf(const char *format, ...)
 	va_end(ap);
 	return (count);
 }
-

@@ -6,7 +6,7 @@
 /*   By: boadopo <boadopo@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:44:47 by boadopo           #+#    #+#             */
-/*   Updated: 2026/11/05 15:44:47 by boadopo          ###   ########.fr       */
+/*   Updated: 2026/11/07 14:50:28 by boadopo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	ft_putnbr_base(unsigned long n, char *base)
 {
 	unsigned long	len;
 	int				nb;
-	static int				ret;
+	static int		ret;
 
 	len = 0;
 	while (base[len])
