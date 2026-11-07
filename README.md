@@ -71,12 +71,6 @@ Include the header in your source file:
 #include "ft_printf.h"
 ```
 
-Then compile your program and link it with the library:
-
-```bash
-cc -Wall -Wextra -Werror main.c -L. -lftprintf -I. -o my_program
-```
-
 Example:
 
 ```c
